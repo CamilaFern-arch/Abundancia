@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💸Abundancia - Finanzas Femme Premium</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@200;300;400;500;600&display=swap');
+
+        body {
+            background-color: transparent;
+            margin: 0;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Inter', sans-serif;
+            color: #54433a;
+        }
+
+        .finance-card {
+            background-color: #fbf8f5; 
+            padding: 28px;
+            border-radius: 30px;
+            width: 375px;
+            box-shadow: 0 10px 35px rgba(165, 145, 135, 0.1);
+            box-sizing: border-box;
+        }
+
+        /* Encabezado Elegante */
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 3rem;
+            font-style: italic;
+            color: #c49283; /* Oro rosa sofisticado */
+            margin: 0;
+            line-height: 1;
+            letter-spacing: 0.5px;
+        }
+
+        .subtitle {
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #a89489;
+            margin-top: 6px;
+            font-weight: 500;
+        }
+
+        /* SEGUIMIENTO MENSUAL (BALANCE) */
+        .balance-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .balance-box {
+            background-color: #fff;
+            border: 1px solid #f2e6df;
+            border-radius: 16px;
+            padding: 12px 8px;
+            text-align: center;
+        }
+
+        .balance-box h4 {
+            margin: 0;
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #a89489;
+            font-weight: 500;
+        }
+
+        .balance-box p {
+            margin: 5px 0 0 0;
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.4rem;
+            color: #54433a;
+        }
+
+        /* SECCIONES INTERNAS */
+        .section-title {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #c49283;
+            font-weight: 600;
+            margin: 20px 0 10px 2px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* CONTROL DE GASTOS */
+        .expense-inputs {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .input-text {
+            flex: 2;
+            border: 1px solid #f2e6df;
+            background-color: #fff;
+            padding: 8px 12px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            outline: none;
+            color: #54433a;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .input-amount {
+            flex: 1;
+            border: 1px solid #f2e6df;
+            background-color: #fff;
+            padding: 8px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            outline: none;
+            color: #54433a;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .add-btn {
+            background-color: #f2dbd5;
+            border: none;
+            color: #b57c70;
+            padding: 0 14px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .add-btn:hover { background-color: #c49283; color: #fff; }
+
+        .expense-list {
+            max-height: 115px;
+            overflow-y: auto;
+            scrollbar-width: none;
+        }
+        .expense-list::-webkit-scrollbar { display: none; }
+
+        .expense-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #fff;
+            padding: 10px 14px;
+            border-radius: 12px;
+            margin-bottom: 6px;
+            border: 1px solid #fbfaf8;
+            font-size: 0.75rem;
+        }
+
+        .expense-item span.amount {
+            font-weight: 500;
+            color: #b57c70;
+        }
+
+        .delete-btn {
+            background: none;
+            border: none;
+            color: #e0c8bc;
+            cursor: pointer;
+            margin-left: 8px;
+        }
+
+        /* METAS DE AHORRO */
+        .savings-card {
+            background-color: #fff;
+            border: 1px solid #fbfaf8;
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 10px;
+        }
+
+        .savings-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .savings-bar-bg {
+            background-color: #f5eae4;
+            height: 8px;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .savings-bar-fill {
+            background: linear-gradient(90deg, #f2dbd5, #c49283);
+            width: 0%;
+            height: 100%;
+            border-radius: 6px;
+            transition: width 0.4s ease;
+        }
+
+        .savings-actions {
+            display: flex;
+            gap: 6px;
+        }
+
+        /* REFLEXIONES DE MENTALIDAD (LETRA MUY DELGADA Y SOFISTICADA) */
+        .mindset-box {
+            background-color: #f2e6df;
+            border-radius: 16px;
+            padding: 14px;
+            margin-top: 15px;
+        }
+
+        .mindset-prompt {
+            font-size: 0.7rem;
+            font-style: italic;
+            color: #8c766b;
+            margin-bottom: 6px;
+            display: block;
+            line-height: 1.3;
+        }
+
+        .mindset-textarea {
+            width: 100%;
+            height: 60px;
+            background-color: rgba(255, 255, 255, 0.6);
+            border: 1px solid transparent;
+            border-radius: 10px;
+            padding: 8px 12px;
+            box-sizing: border-box;
+            resize: none;
+            outline: none;
+            color: #54433a;
+            font-family: 'Inter', sans-serif;
+            font-weight: 200; /* Letra ultra delgada super elegante */
+            font-size: 0.75rem;
+            line-height: 1.4;
+            transition: background 0.2s;
+        }
+        .mindset-textarea:focus {
+            background-color: #fff;
+            border-color: #f2dbd5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="finance-card">
+        <div class="header">
+            <h1 class="title">abundancia</h1>
+            <div class="subtitle">Finanzas Conscientes</div>
+        </div>
+
+        <!-- SEGUIMIENTO MENSUAL -->
+        <div class="balance-grid">
+            <div class="balance-box">
+                <h4>Ingresos</h4>
+                <p id="bal-ingresos">$2,500</p>
+            </div>
+            <div class="balance-box">
+                <h4>Gastado</h4>
+                <p id="bal-gastado">$0</p>
+            </div>
+            <div class="balance-box">
+                <h4>Disponible</h4>
+                <p id="bal-disponible">$2,500</p>
+            </div>
+        </div>
+
+        <!-- CONTROL DE GASTOS -->
+        <div class="section-title">Control de Gastos</div>
+        <div class="expense-inputs">
+            <input type="text" id="exp-desc" class="input-text" placeholder="Ej. Café aesthetic, Skin care...">
+            <input type="number" id="exp-amt" class="input-amount" placeholder="$0.00">
+            <button class="add-btn" onclick="addExpense()">+</button>
+        </div>
+        <div class="expense-list" id="expense-container">
+            <!-- Gastos dinámicos -->
+        </div>
+
+        <!-- METAS DE AHORRO -->
+        <div class="section-title">Meta de Ahorro</div>
+        <div class="savings-card">
+            <div class="savings-info">
+                <span id="saving-name">✨ Viaje Soñado</span>
+                <span id="saving-ratio">$0 / $1,000</span>
+            </div>
+            <div class="savings-bar-bg">
+                <div class="savings-bar-fill" id="saving-bar"></div>
+            </div>
+            <div class="savings-actions">
+                <input type="number" id="save-amt" class="input-amount" placeholder="Monto a sumar...">
+                <button class="add-btn" style="flex: 1;" onclick="addSavings()">Ahorrar</button>
+            </div>
+        </div>
+
+        <!-- REFLEXIONES DE MENTALIDAD FINANCIERA -->
+        <div class="section-title">Mentalidad de Abundancia</div>
+        <div class="mindset-box">
+            <span class="mindset-prompt">¿Desde qué emoción gasté dinero esta semana y qué agradezco hoy?</span>
+            <textarea id="mindset-note" class="mindset-textarea" placeholder="Escribe tu reflexión con tranquilidad aquí..." oninput="saveMindset()"></textarea>
+        </div>
+    </div>
+
+    <script>
+        // Datos iniciales persistentes
+        let financeData = JSON.parse(localStorage.getItem('luna_finance_data')) || {
+            ingresos: 2500,
+            gastos: [],
+            ahorroActual: 0,
+            ahorroMeta: 1000,
+            mindsetReflexion: ""
+        };
+
+        function initFinance() {
+            document.getElementById('mindset-note').value = financeData.mindsetReflexion || "";
+            renderFinance();
+        }
+
+        function renderFinance() {
+            // Calcular total gastado
+            const totalGastado = financeData.gastos.reduce((sum, item) => sum + item.amount, 0);
+            const disponible = financeData.ingresos - totalGastado - financeData.ahorroActual;
+
+            // Actualizar paneles de arriba
+            document.getElementById('bal-gastado').textContent = `$${totalGastado.toLocaleString()}`;
+            document.getElementById('bal-disponible').textContent = `$${disponible.toLocaleString()}`;
+            document.getElementById('bal-ingresos').textContent = `$${financeData.ingresos.toLocaleString()}`;
+
+            // Renderizar Lista de Gastos
+            const expContainer = document.getElementById('expense-container');
+            expContainer.innerHTML = '';
+            
+            if (financeData.gastos.length === 0) {
+                expContainer.innerHTML = `<div style="text-align:center; font-size:0.7rem; color:#a89489; padding:15px;">No hay gastos registrados hoy 🌸</div>`;
+            } else {
+                financeData.gastos.forEach((exp, idx) => {
+                    const itemHTML = `
+                        <div class="expense-item">
+                            <span>${exp.desc}</span>
+                            <div>
+                                <span class="amount">-$${exp.amount}</span>
+                                <button class="delete-btn" onclick="deleteExpense(${idx})">✕</button>
+                            </div>
+                        </div>
+                    `;
+                    expContainer.insertAdjacentHTML('beforeend', itemHTML);
+                });
+            }
+
+            // Renderizar Meta de Ahorro
+            document.getElementById('saving-ratio').textContent = `$${financeData.ahorroActual} / $${financeData.ahorroMeta}`;
+            const porcentajeAhorro = Math.min(Math.round((financeData.ahorroActual / financeData.ahorroMeta) * 100), 100);
+            document.getElementById('saving-bar').style.width = `${porcentajeAhorro}%`;
+        }
+
+        function addExpense() {
+            const descInput = document.getElementById('exp-desc');
+            const amtInput = document.getElementById('exp-amt');
+            const desc = descInput.value.trim();
+            const amount = parseFloat(amtInput.value);
+
+            if (!desc || isNaN(amount) || amount <= 0) return;
+
+            financeData.gastos.unshift({ desc, amount });
+            descInput.value = '';
+            amtInput.value = '';
+            
+            saveData();
+            renderFinance();
+        }
+
+        function deleteExpense(index) {
+            financeData.gastos.splice(index, 1);
+            saveData();
+            renderFinance();
+        }
+
+        function addSavings() {
+            const saveInput = document.getElementById('save-amt');
+            const amount = parseFloat(saveInput.value);
+
+            if (isNaN(amount) || amount <= 0) return;
+
+            financeData.ahorroActual += amount;
+            saveInput.value = '';
+
+            saveData();
+            renderFinance();
+        }
+
+        function saveMindset() {
+            financeData.mindsetReflexion = document.getElementById('mindset-note').value;
+            saveData();
+        }
+
+        function saveData() {
+            localStorage.setItem('luna_finance_data', JSON.stringify(financeData));
+        }
+
+        // Arrancar
+        initFinance();
+    </script>
+</body>
+</html>
